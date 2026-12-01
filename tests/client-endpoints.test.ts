@@ -122,9 +122,9 @@ describe("RedditAdsClient endpoints", () => {
     await c.searchSubreddits("gaming");
     await c.getInterests();
     await c.searchGeos("united");
-    expect(f.mock.calls[0]![0]).toBe("https://ads-api.reddit.com/api/v3/targeting/subreddits?query=gaming");
+    expect(f.mock.calls[0]![0]).toBe("https://ads-api.reddit.com/api/v3/targeting/communities/search?query=gaming");
     expect(f.mock.calls[1]![0]).toBe("https://ads-api.reddit.com/api/v3/targeting/interests");
-    expect(f.mock.calls[2]![0]).toBe("https://ads-api.reddit.com/api/v3/targeting/geos?query=united");
+    expect(f.mock.calls[2]![0]).toBe("https://ads-api.reddit.com/api/v3/targeting/geolocations?query=united");
   });
 
   it("follows pagination across pages and concatenates results", async () => {

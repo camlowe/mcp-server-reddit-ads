@@ -269,12 +269,12 @@ export class RedditAdsClient {
 
   // ── Targeting ───────────────────────────────────────────────────────
   searchSubreddits(query: string) {
-    return this.request("GET", "/targeting/subreddits", { params: { query } });
+    return this.request("GET", "/targeting/communities/search", { params: { query } });
   }
   getInterests() {
     return this.request("GET", "/targeting/interests");
   }
   searchGeos(query?: string) {
-    return this.request("GET", "/targeting/geos", { params: query ? { query } : {} });
+    return this.request("GET", "/targeting/geolocations", { params: query ? { query } : {} });
   }
 }
